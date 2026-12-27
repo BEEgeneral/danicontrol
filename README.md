@@ -12,7 +12,7 @@ Vigilabebés que funciona en el navegador: un equipo con webcam hace de cámara 
 
 ## Privacidad
 
-Esta página no contiene vídeos, claves ni códigos. El vídeo va cifrado entre los equipos por WebRTC. El servidor público de PeerJS los pone en contacto y, si no hay conexión directa, puede retransmitir el tráfico cifrado. Telegram es opcional.
+Esta página no contiene vídeos, claves ni códigos. El vídeo va cifrado entre los equipos por WebRTC. El servidor público de PeerJS solo los pone en contacto. Si la red impide la conexión directa, no hay vídeo. Telegram es opcional.
 
 ## Seguridad
 

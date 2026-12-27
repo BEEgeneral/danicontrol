@@ -72,6 +72,7 @@ body.pin-mode #pinMain{display:block;position:relative;z-index:1;max-width:420px
 #glow.on{animation:glow 1.6s ease-in-out infinite}@keyframes glow{0%,100%{opacity:0}50%{opacity:.85}}
 #glow.g1{background:#7fd0ff}#glow.g2{background:#ffb347}#glow.g3{background:#ff5a4a}
 @media(prefers-reduced-motion:reduce){.arm,.tear,.z{animation:none}#glow.on{animation:none;opacity:.35}}
+#joinmsg,#pinmsg{max-width:360px;margin:12px auto;line-height:1.5}
 #steps{list-style:none;padding:0;margin:12px 0}#steps li{padding:6px 0;color:#b4bdc7}#steps li.ok{color:#8fe0b8}#steps li.now{color:#fff;font-weight:600}#steps li.no{color:#ffb3a0;font-weight:600}
 details{margin:18px 0;border-top:1px solid #2d3844;padding-top:12px}summary{cursor:pointer;font-weight:600}
 .times{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.times input{width:100%;font:inherit;padding:8px;border-radius:6px;border:1px solid #5b6877;background:#1a2129;color:inherit}
@@ -118,7 +119,7 @@ details{margin:18px 0;border-top:1px solid #2d3844;padding-top:12px}summary{curs
 <main id="camMain">
 <header><h1>DaniControl</h1><button class="ico" data-open="qrPanel" aria-label="Ver desde el móvil" title="Ver desde el móvil"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button><button class="ico" data-open="setPanel" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5V6M12 18v3.5M2.5 12H6M18 12h3.5M5.3 5.3l2.5 2.5M16.2 16.2l2.5 2.5M18.7 5.3l-2.5 2.5M7.8 16.2l-2.5 2.5"/></svg></button></header>
 <section class="home">
-  <div class="cam" id="cam"><video id="v" autoplay muted playsinline></video><div id="zone"></div><canvas id="ov" width="384" height="216"></canvas></div>
+  <div class="cam" id="cam"><video id="v" autoplay muted playsinline></video><div id="zone"></div></div>
   <div class="side">
   <div class="scene" id="scene"></div>
   <div id="state" role="status"></div>
@@ -269,7 +270,7 @@ function art(k,l){
   if(mv||k==='noise')for(i=0;i<l;i++){var g=i*9;o+=mv?S('M'+(18-g/3)+' '+(66+g)+' q-6 -9 0 -18','#fff',4)+S('M'+(142+g/3)+' '+(66+g)+' q6 -9 0 -18','#fff',4):S('M'+(130+g)+' '+(50-g/2)+' q'+(9+g/3)+' '+(16+g/2)+' 0 '+(32+g),'#fff',4);}
   return '<svg viewBox="0 0 160 160" aria-hidden="true">'+o+'</svg>';
 }
-var TXT={calm:['Dani está tranquilo'],off:['Vigilancia parada'],cry:['','Dani se queja','Dani está llorando','Dani lleva rato llorando'],noise:['','Se oye algo','Sigue el ruido','Mucho rato de ruido'],motion:['','Dani se mueve','Dani está inquieto','Dani no para de moverse']};
+var TXT={calm:['Todo bien, vigilando'],off:['Vigilancia parada'],cry:['','Dani se queja','Dani está llorando','Dani lleva rato llorando'],noise:['','Se oye algo','Sigue el ruido','Mucho rato de ruido'],motion:['','Dani se mueve','Dani está inquieto','Dani no para de moverse']};
 var ICON={cry:['','🥺','😢','😭'],noise:['','🔈','🔉','🔊'],motion:['','👶','🤸','🚨']};
 function dur(s){return s<60?s+' s':Math.floor(s/60)+' min '+('0'+s%60).slice(-2)+' s';}
 function paint(el,c){
@@ -281,7 +282,9 @@ function scene(){ // el sonido manda sobre el movimiento
   if(!running)return {k:'off',l:0,s:0};
   var n=Date.now(),x=null;
   ['sound','motion'].forEach(function(k){var e=epi[k];if(!x&&e&&n-e.seen<GAP[k]&&e.l)x={k:k==='sound'?(e.cry?'cry':'noise'):k,l:e.l,s:Math.round((e.seen-e.start)/1000)};});
-  x=x||{k:'calm',l:0,s:0};if(n<muted)x.note='Avisos silenciados hasta las '+hm(muted);return x;
+  x=x||{k:'calm',l:0,s:0};if(n<muted)x.note='Avisos silenciados hasta las '+hm(muted);
+  else if(x.k==='calm')x.note='Imagen '+(noCam||broken||frozen>=50||dark>=50?'✗':'✓')+'   Sonido '+(noMic||zero>=100?'✗':'✓');
+  return x;
 }
 var GAP={sound:20000,motion:40000};
 function limits(k){var p=k==='sound'?'c':'m';return [1,2,3].map(function(i){var e=$(p+i),x=+e.value;return (x>=1?x:+e.defaultValue)*1000}).sort(function(a,b){return a-b});}
@@ -423,20 +426,12 @@ function motion(){
   $('mBar').style.width=Math.min(100,50*mRatio)+'%';
   var hits=push(mHits,mRatio>1,15),strong=push(mStrong,mRatio>5,15);
   mLevel=hits<6?0:strong>=6?2:1;
-  if(box)trail.push({x:box.cx,y:box.cy,t:Date.now()});
-  while(trail.length&&Date.now()-trail[0].t>5000)trail.shift();
   $('mTxt').textContent=['tranquilo','leve','intenso'][mLevel]+(low?' · poca luz':'');
-  draw();
   if(warm()&&mLevel)active('motion');
 }
 var mStrong=[],past=[];
 function frames(q){var k=q.getVideoPlaybackQuality?q.getVideoPlaybackQuality().totalVideoFrames:q.webkitDecodedFrameCount;return k||q.currentTime;}
 function warm(){return Date.now()-began>WARM;}
-function draw(){
-  var c=$('ov'),k=c.getContext('2d'),w=c.width,h=c.height;k.clearRect(0,0,w,h);
-  if(trail.length>1){k.strokeStyle='rgba(240,195,106,.7)';k.lineWidth=2;k.beginPath();trail.forEach(function(p,i){k[i?'lineTo':'moveTo'](p.x*w,p.y*h)});k.stroke();}
-  if(box){k.strokeStyle=mLevel===2?'#ff8a5c':'#74d6a6';k.lineWidth=3;k.strokeRect(box.x0*w,box.y0*h,(box.x1-box.x0)*w,(box.y1-box.y0)*h);}
-}
 // Tono de la voz por autocorrelación. El llanto suele ser agudo y sostenido.
 function pitch(){
   var st=Math.max(1,Math.round(ac.sampleRate/12000)),fs=ac.sampleRate/st,N=Math.floor(buf.length/st),q=new Float32Array(N),i,j,mean=0;
@@ -558,7 +553,7 @@ $('start').onclick=function(){
   });
 };
 $('stop').onclick=function(){halted=true;
-  running=false;clearInterval(timer);seers.forEach(function(c){if(c.call){c.call.close();c.call=null;}});setTimeout(function(){paint($('scene'),scene());viewers();tell();},0);v.style.filter='';$('ov').getContext('2d').clearRect(0,0,384,216);stream.getTracks().forEach(function(t){t.stop()});ac.close();v.srcObject=null;
+  running=false;clearInterval(timer);seers.forEach(function(c){if(c.call){c.call.close();c.call=null;}});setTimeout(function(){paint($('scene'),scene());viewers();tell();},0);v.style.filter='';stream.getTracks().forEach(function(t){t.stop()});ac.close();v.srcObject=null;
   if(wake){wake.release();wake=null;}
   $('stop').disabled=$('seen').disabled=true;$('start').disabled=false;state('');log('Vigilancia parada');
 };
@@ -586,7 +581,7 @@ $('cam').onpointercancel=function(){from=null;drawZone(zone);};
 // La clave larga son 8 letras de dirección y 8 de contraseña; sin ella no se envía nada
 var ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code=fresh(),peer=null,seers=[],bad=0,badT=0,pinCode='',pinBad=0,pinT=0,after='';
 function fresh(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(x){return ABC[x%32]}).join('');}
-function peerOpts(){return window.DANI_PEER||{};}
+function peerOpts(){return window.DANI_PEER||{config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]}};}
 // Emparejar: 5 cifras de un solo uso que caducan en 5 minutos. El móvil recibe la clave larga y la guarda.
 var pp=null,pin='',pinEnd=0,ask=null;
 function pairing(to){
@@ -682,13 +677,13 @@ function hush(){clearTimeout(glowT);$('glow').className='';if(navigator.vibrate)
 function vadd(e){if(!e||e.t<=lastE)return;lastE=e.t;var li=document.createElement('li');li.textContent=hm(e.t)+'  '+e.x;$('vlog').insertBefore(li,$('vlog').firstChild);while($('vlog').children.length>100)$('vlog').removeChild($('vlog').lastChild);}
 function dialCam(){
   dial=Date.now();gotVideo=false;runAt=0;moving=false;still=9;if(vp)vp.destroy();var p,c;
-  var NET='La cámara está, pero esta red no deja conectar. Pon el móvil y la cámara en la misma wifi. Si la cámara está en la wifi de invitados, cámbiala a la principal: la de invitados suele aislar los equipos.';
+  var NET=NETMSG;
   steps(1,seenAt?'Se ha perdido la cámara. Ve a ver a Dani.':'');
   try{p=vp=new Peer(peerOpts());}catch(e){steps(1,'Este navegador no admite vídeo en directo. Actualízalo.');return;}
   p.on('open',function(){
     if(p!==vp)return;steps(2,seenAt?fail:'');
     c=vc=p.connect('danicontrol-'+vcodeOk.slice(0,8).toLowerCase(),{reliable:true});
-    var slow=setTimeout(function(){if(p===vp&&!c.open&&step===2&&!seenAt&&!fail)steps(2,NET)},15000);
+    var slow=setTimeout(function(){if(p===vp&&!c.open&&step===2&&!seenAt&&!fail)steps(2,NET)},9000);
     c.on('open',function(){clearTimeout(slow);steps(3);c.send({k:vcodeOk.slice(8),p:vpinOk})});
     c.on('data',function(d){
       if(p!==vp)return;
@@ -745,7 +740,7 @@ function enter(){
   $('join').hidden=true;$('live').hidden=false;$('vgear').hidden=false;seenAt=0;lastA=null;wasOn=false;lostBeep=0;
   dialCam();clearInterval(vtimer);vtimer=setInterval(vwatch,1000);vlock();
 }
-var vpinOk='';
+var vpinOk='',NETMSG='La cámara existe, pero esta red no deja que los dos equipos se vean. Comprueba: 1) este móvil está en la misma wifi que la cámara, no en datos ni en la de invitados; 2) no hay VPN ni Relay privado de iCloud; 3) si la cámara es un Mac, en Ajustes del Sistema → Privacidad → Red local, el navegador está permitido.';
 function known(){$('known').hidden=!vcodeOk;$('ask').hidden=!!vcodeOk;}
 $('again').onclick=function(){
   var x=$('vpin').value;if(!/^\d{5}$/.test(x)){$('pinmsg').textContent='El PIN tiene 5 cifras';$('vpin').focus();return;}
@@ -754,18 +749,18 @@ $('again').onclick=function(){
 $('vpin').onkeydown=function(e){if(e.key==='Enter')$('again').onclick();};
 $('other').onclick=function(){vcodeOk='';known();$('vcode').value='';$('vcode').focus();};
 $('connect').onclick=function(){
-  var n=$('vcode').value.replace(/\D/g,''),msg=function(t){$('joinmsg').textContent=t;$('connect').disabled=false;},p,done=false;
+  var n=$('vcode').value.replace(/\D/g,''),msg=function(t){$('joinmsg').textContent=t;$('connect').disabled=false;},p,done=false,found=false;
   if(n.length!==5){msg('El código tiene 5 cifras');$('vcode').focus();return;}
-  wakeAudio();msg('Conectando…');$('connect').disabled=true;
+  wakeAudio();msg('Conectando con el servidor…');$('connect').disabled=true;
   try{p=new Peer(peerOpts());}catch(e){msg('Este navegador no admite vídeo en directo. Actualízalo.');return;}
-  var t=setTimeout(function(){if(done)return;done=true;p.destroy();msg('No consigo conectar. Pon el móvil y la cámara en la misma wifi (no en la de invitados) y prueba otra vez.');},20000);
-  p.on('open',function(){var c=p.connect('danipar-'+n,{reliable:true});c.on('data',function(d){
+  var t=setTimeout(function(){if(done)return;done=true;p.destroy();msg(found?NETMSG:'No llego al servidor. Comprueba que tengas internet.');},16000);
+  p.on('open',function(){found=true;msg('Buscando la cámara…');$('connect').disabled=true;var c=p.connect('danipar-'+n,{reliable:true});c.on('data',function(d){
     if(!done&&d&&d.no){done=true;clearTimeout(t);p.destroy();msg('Ese código no vale o ha caducado. Mira el que sale ahora en la cámara.');return;}
     if(done||!d||!/^[A-Z2-9]{16}$/.test(d.key||''))return;done=true;clearTimeout(t);
     vcodeOk=d.key;try{localStorage.setItem('danicontrol-ver',vcodeOk)}catch(e){}
-    p.destroy();msg('');known();$('vpin').focus();
+    p.destroy();msg('');known();$('pinmsg').textContent='✓ Móvil emparejado. Escribe ahora tu PIN.';$('vpin').focus();
   });});
-  p.on('error',function(e){if(done)return;done=true;clearTimeout(t);p.destroy();msg(e.type==='peer-unavailable'?'Ese código no vale o ha caducado. Mira el que sale ahora en la cámara.':'No llego al servidor. Comprueba que tengas internet.');});
+  p.on('error',function(e){if(done)return;done=true;clearTimeout(t);p.destroy();msg(e.type==='peer-unavailable'?'Ese código no vale o ha caducado. Mira el que sale ahora en la cámara.':e.type==='webrtc'?NETMSG:'No llego al servidor. Comprueba que tengas internet.');});
 };
 $('invite').onclick=function(){$('vpair').textContent='·····';if(vc&&vc.open)vc.send({inv:1});};
 $('bye').onclick=function(){hush();vpinOk='';clearInterval(vtimer);vtimer=null;if(vp)vp.destroy();vp=null;if(vwake){vwake.release();vwake=null;}$('rv').srcObject=null;$('live').hidden=true;$('join').hidden=false;$('vgear').hidden=true;$('vPanel').hidden=true;$('vpair').textContent='';known();};
