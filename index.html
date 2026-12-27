@@ -33,6 +33,8 @@ input[type=range]{width:100%;accent-color:#f0c36a}
 #log li{padding:5px 0;border-bottom:1px solid #2d3844}
 small{color:#b4bdc7}
 .cam{position:relative;touch-action:none;cursor:crosshair}
+video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+#tap{position:absolute;top:0;left:0;width:100%;height:100%;margin:0;border-radius:0;background:rgba(17,22,28,.75);color:#fff;font-size:22px;z-index:2}
 #rimg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;background:#000}
 #zone{position:absolute;border:2px solid #f0c36a;border-radius:4px;pointer-events:none;display:none}
 select{font:inherit;padding:8px;border-radius:6px;background:#1a2129;color:inherit;border:1px solid #5b6877}
@@ -85,6 +87,7 @@ details{margin:18px 0;border-top:1px solid #2d3844;padding-top:12px}summary{curs
   <h1>DaniControl</h1>
   <button id="asCam">Este equipo es la cámara<span>El que tiene la webcam, en la habitación de Dani</span></button>
   <button id="asView" class="sec">Ver a Dani desde aquí<span>El móvil o el ordenador de los padres</span></button>
+  <small>Versión 12</small>
 </main>
 <main id="pinMain">
   <h1>Crea tu PIN</h1>
@@ -97,22 +100,22 @@ details{margin:18px 0;border-top:1px solid #2d3844;padding-top:12px}summary{curs
 <main id="viewMain">
 <header><h1>DaniControl</h1><button class="ico" id="vgear" data-open="vPanel" aria-label="Ajustes" title="Ajustes" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5V6M12 18v3.5M2.5 12H6M18 12h3.5M5.3 5.3l2.5 2.5M16.2 16.2l2.5 2.5M18.7 5.3l-2.5 2.5M7.8 16.2l-2.5 2.5"/></svg></button></header>
   <div id="join" class="center">
-    <div id="known" hidden><p><label for="vpin">PIN de 5 cifras</label></p><input id="vpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="•••••" class="pinbox"><p id="pinmsg" role="alert"></p><p><button id="again" style="width:100%;padding:22px;font-size:20px">Ver a Dani</button></p><p><button id="other" class="sec">Usar un código nuevo</button></p></div>
+    <div id="known" hidden><p><label for="vpin">Tu PIN (el que creaste en la cámara)</label></p><input id="vpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="•••••" class="pinbox"><p id="pinmsg" role="alert"></p><p><button id="again" style="width:100%;padding:22px;font-size:20px">Ver a Dani</button></p><p><button id="other" class="sec">No me acuerdo: usar un código de la cámara</button></p></div>
     <div id="ask">
       <p><label for="vcode">Escribe las 5 cifras que salen en la cámara</label></p>
       <input id="vcode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="00000">
       <p id="joinmsg" role="alert"></p>
       <p><button id="connect" style="width:100%;padding:18px;font-size:19px">Conectar</button></p>
-      <small>En la cámara, toca el icono del móvil para ver el código. Es de un solo uso; después solo te pediremos tu PIN.</small>
+      <small>En la cámara, toca el icono del móvil para ver el código. Entras directamente. Las próximas veces solo te pediremos tu PIN.</small>
     </div>
     <p><button class="sec back">Volver</button></p>
   </div>
   <div id="live" hidden>
-    <div class="cam"><video id="rv" autoplay playsinline></video><img id="rimg" alt="Imagen de la cámara" hidden></div>
+    <div class="cam"><video id="rv" autoplay muted playsinline webkit-playsinline></video><button id="tap" hidden>▶ Toca para ver a Dani</button><img id="rimg" alt="Imagen de la cámara" hidden></div>
     <div class="scene" id="vscene" role="status"></div>
     <ol id="steps"><li id="p1">Conectar con el servidor</li><li id="p2">Encontrar la cámara</li><li id="p3">Comprobar el código</li><li id="p4">Recibir el vídeo</li></ol>
     <div id="vstate" hidden></div>
-    <button id="vgo" hidden>Empezar a vigilar desde aquí</button><div class="row"><button id="vseen" hidden>Visto · 5 min</button><button id="snd" class="sec" hidden>Silenciar sonido</button></div>
+    <button id="vgo" hidden>Empezar a vigilar desde aquí</button><div class="row"><button id="vseen" hidden>Visto · 5 min</button><button id="snd" class="sec" hidden>Activar sonido</button></div>
     <small id="vinfo"></small>
   </div>
 </main>
@@ -595,7 +598,7 @@ function pairing(to){
     if(pp!==p||!pin||Date.now()>pinEnd){c.send({no:1});setTimeout(function(){c.close()},500);return;}
     pin='';$('code').textContent='✓';$('how').textContent='Móvil emparejado';log('Se ha emparejado un móvil nuevo');
     if(ask&&ask.open)ask.send({pair:'✓'});ask=null;
-    c.send({key:code});setTimeout(function(){if(pp===p){endPair();if(!$('qrPanel').hidden)pairing();}},4000);
+    c.send({key:code,pin:pinCode});setTimeout(function(){if(pp===p){endPair();if(!$('qrPanel').hidden)pairing();}},4000);
   });});
   p.on('error',function(e){if(pp!==p)return;endPair();if(e.type==='unavailable-id')pairing();else $('how').textContent='No llego al servidor. Comprueba internet y vuelve a abrir esta pantalla.';});
 }
@@ -689,7 +692,7 @@ function dialCam(){
       if(p!==vp)return;
       if(typeof d.jpg==='string'&&d.jpg.indexOf('data:image/jpeg')===0){seenAt=Date.now();if(!moving){$('rimg').src=d.jpg;$('rimg').hidden=false;$('rimg').style.filter=$('rv').style.filter;$('vinfo').textContent='El vídeo no llega a este móvil: ves unas dos fotos por segundo, sin sonido. Las alarmas funcionan igual.';if(step===4)steps(5);}return;}
       if(d.pair){$('vpair').textContent=d.pair;return;}
-      if(d.nopin){$('bye').onclick();$('pinmsg').textContent=d.nopin===2?'Demasiados intentos. Espera un minuto.':'PIN incorrecto';$('vpin').focus();return;}
+      if(d.nopin){var was=seenAt;$('bye').onclick();if(was)alarm('fault',3);$('pinmsg').textContent=(was?'Has dejado de ver a Dani. ':'')+(d.nopin===2?'Demasiados intentos. Espera un minuto.':'PIN incorrecto. Es el que creaste en la cámara, no el código del móvil.');$('vpin').focus();return;}
       if(d.no){steps(3,'Este móvil ya no tiene acceso. En la ruedecita pulsa Salir, y luego «Usar un código nuevo».');dial=Date.now()+1e9;return;}
       seenAt=Date.now();if(d.hist){d.hist.forEach(vadd);return;}
       if(d.run&&!gotVideo){if(step!==4)steps(4);}else steps(5);
@@ -705,7 +708,7 @@ function dialCam(){
       var id=d.a?d.a.id:0;if(lastA!==null&&id>lastA)alarm(d.a.k,d.a.l);lastA=id;
     });
   });
-  p.on('call',function(m){m.answer();m.on('stream',function(s){gotVideo=true;$('rv').srcObject=s;$('rv').play().catch(function(){$('rv').muted=true;$('snd').textContent='Activar sonido';$('rv').play();});});});
+  p.on('call',function(m){m.answer();m.on('stream',function(s){gotVideo=true;$('rv').srcObject=s;playRv();});});
   p.on('error',function(e){
     if(p!==vp)return;if(e.type!=='browser-incompatible')dial=Math.min(dial,Date.now()-19000); // reintenta en 6 s
     if(seenAt)return;
@@ -716,12 +719,20 @@ function dialCam(){
   });
 }
 var asks=0,runAt=0,moving=false,rvT=-1,still=0,asked=0;
+function playRv(){
+  var q=$('rv');q.setAttribute('playsinline','');
+  var p=q.play();if(p&&p.then)p.then(function(){$('tap').hidden=true;}).catch(function(e){
+    if(e&&e.name==='AbortError')return; // llegó otro vídeo; se reintenta solo
+    if(!q.muted){q.muted=true;$('snd').textContent='Activar sonido';playRv();}else $('tap').hidden=false;
+  });
+}
+$('tap').onclick=function(){$('tap').hidden=true;$('rv').muted=true;$('snd').textContent='Activar sonido';playRv();};
 function vwatch(){
   var n=Date.now(),q=$('rv');
-  if(q.videoWidth&&frames(q)!==rvT){rvT=frames(q);still=0;moving=true;if(!$('rimg').hidden){$('rimg').hidden=true;$('vinfo').textContent='';}}
+  if(q.videoWidth&&frames(q)!==rvT){rvT=frames(q);still=0;moving=true;$('tap').hidden=true;if(!$('rimg').hidden){$('rimg').hidden=true;$('vinfo').textContent='';}}
   else if(++still>6)moving=false;
-  if(q.paused&&q.srcObject)q.play().catch(function(){});
-  if(runAt&&n-runAt>6000&&!moving&&vc&&vc.open&&n-asked>4000){vc.send({snap:1,again:++asks%5===0});asked=n;}
+  if(q.paused&&q.srcObject&&$('tap').hidden)playRv();
+  if(runAt&&n-runAt>6000&&!moving&&$('tap').hidden&&vc&&vc.open&&n-asked>4000){vc.send({snap:1,again:++asks%5===0});asked=n;}
   if(seenAt&&n-seenAt>10000){
     if(!/perdido/.test(fail))steps(1,'Se ha perdido la cámara. Ve a ver a Dani.');
     if(n-lostBeep>20000){lostBeep=n;alarm('fault',3);}
@@ -758,13 +769,14 @@ $('connect').onclick=function(){
     if(!done&&d&&d.no){done=true;clearTimeout(t);p.destroy();msg('Ese código no vale o ha caducado. Mira el que sale ahora en la cámara.');return;}
     if(done||!d||!/^[A-Z2-9]{16}$/.test(d.key||''))return;done=true;clearTimeout(t);
     vcodeOk=d.key;try{localStorage.setItem('danicontrol-ver',vcodeOk)}catch(e){}
-    p.destroy();msg('');known();$('pinmsg').textContent='✓ Móvil emparejado. Escribe ahora tu PIN.';$('vpin').focus();
+    p.destroy();msg('');known();
+    if(/^\d{5}$/.test(d.pin||'')){vpinOk=d.pin;enter();}else{$('pinmsg').textContent='✓ Móvil emparejado. Escribe ahora tu PIN.';$('vpin').focus();}
   });});
   p.on('error',function(e){if(done)return;done=true;clearTimeout(t);p.destroy();msg(e.type==='peer-unavailable'?'Ese código no vale o ha caducado. Mira el que sale ahora en la cámara.':e.type==='webrtc'?NETMSG:'No llego al servidor. Comprueba que tengas internet.');});
 };
 $('invite').onclick=function(){$('vpair').textContent='·····';if(vc&&vc.open)vc.send({inv:1});};
-$('bye').onclick=function(){hush();vpinOk='';clearInterval(vtimer);vtimer=null;if(vp)vp.destroy();vp=null;if(vwake){vwake.release();vwake=null;}$('rv').srcObject=null;$('live').hidden=true;$('join').hidden=false;$('vgear').hidden=true;$('vPanel').hidden=true;$('vpair').textContent='';known();};
-$('snd').onclick=function(){var r=$('rv');r.muted=!r.muted;$('snd').textContent=r.muted?'Activar sonido':'Silenciar sonido';r.play();};
+$('bye').onclick=function(){hush();vpinOk='';clearInterval(vtimer);vtimer=null;if(vp)vp.destroy();vp=null;if(vwake){vwake.release();vwake=null;}$('rv').srcObject=null;$('rv').muted=true;$('snd').textContent='Activar sonido';$('tap').hidden=true;$('rimg').hidden=true;$('live').hidden=true;$('join').hidden=false;$('vgear').hidden=true;$('vPanel').hidden=true;$('vpair').textContent='';known();};
+$('snd').onclick=function(){var r=$('rv');r.muted=!r.muted;$('snd').textContent=r.muted?'Activar sonido':'Silenciar sonido';playRv();};
 $('vgo').onclick=function(){if(vc&&vc.open)vc.send({go:1});};
 $('vseen').onclick=function(){hush();if(vc&&vc.open)vc.send({seen:1});};
 var broken=false,fixing=0;
