@@ -6,9 +6,9 @@ Vigilabebés que funciona en el navegador: un equipo con webcam hace de cámara 
 
 ## Uso
 
-1. En el equipo con la webcam, pulsa «Este equipo es la cámara» y luego «Empezar a vigilar».
+1. En el equipo con la webcam, pulsa **CÁMARA** y luego «Empezar a vigilar».
 2. Toca el icono del móvil para ver un código de 5 cifras.
-3. En el móvil, pulsa «Ver a Dani desde aquí» y escribe el código. Solo se pide una vez; después cada móvil pide el PIN que elegiste en la cámara.
+3. En el móvil, pulsa **RECEPTOR** y escribe el código. Solo se pide una vez; después cada móvil pide el PIN que elegiste en la cámara.
 
 ## Privacidad
 
