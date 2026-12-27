@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DaniControl</title>
+<meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
@@ -54,6 +55,7 @@ body.cam-mode #camMain{display:block;max-width:1200px;padding:14px 20px}
 @media(max-width:800px){.home{grid-template-columns:1fr;gap:12px}.side .scene{flex-direction:row;text-align:left}.side .scene svg{width:92px}.home>.cam{max-height:46vh}}
 @media(max-height:480px){.side .scene{flex-direction:row;text-align:left;padding:8px 12px}.side .scene svg{width:72px}.side button{padding:12px}}
 #start:disabled,#stop:disabled,#seen:disabled,#state.ok,#state.alert,#state:empty{display:none}
+body.pin-mode #pinMain{display:block;position:relative;z-index:1;max-width:420px}.pinbox{font:700 36px/1.2 ui-monospace,Menlo,Consolas,monospace!important;text-align:center;letter-spacing:.3em;width:100%;max-width:280px;padding:10px;border-radius:8px;border:1px solid #5b6877;background:#1a2129;color:inherit}
 #viewMain .row{display:flex;gap:10px}#viewMain .row button{flex:1;margin:0;padding:16px;font-size:18px}#vgo{width:100%;padding:18px;font-size:19px;margin-bottom:10px}
 .panel{position:fixed;top:0;left:0;right:0;bottom:0;background:#11161c;overflow:auto;z-index:4}.in{max-width:640px;margin:0 auto;padding:14px 20px 40px}
 .card{background:#18202a;border-radius:12px;padding:16px;margin:14px 0}.card h2{margin:0 0 8px;font-size:18px}.card h3{font-size:15px;margin:14px 0 8px}
@@ -83,16 +85,24 @@ details{margin:18px 0;border-top:1px solid #2d3844;padding-top:12px}summary{curs
   <button id="asCam">Este equipo es la cámara<span>El que tiene la webcam, en la habitación de Dani</span></button>
   <button id="asView" class="sec">Ver a Dani desde aquí<span>El móvil o el ordenador de los padres</span></button>
 </main>
+<main id="pinMain">
+  <h1>Crea tu PIN</h1>
+  <p>Cada móvil lo pedirá para ver a Dani. Elige 5 cifras que nadie adivine y no las compartas fuera de casa.</p>
+  <label for="np1">PIN nuevo</label><input id="np1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="•••••" class="pinbox">
+  <label for="np2">Repítelo</label><input id="np2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="•••••" class="pinbox">
+  <p id="npmsg" role="alert"></p>
+  <button id="npok">Guardar PIN</button><button class="sec" id="npno">Volver</button>
+</main>
 <main id="viewMain">
 <header><h1>DaniControl</h1><button class="ico" id="vgear" data-open="vPanel" aria-label="Ajustes" title="Ajustes" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5V6M12 18v3.5M2.5 12H6M18 12h3.5M5.3 5.3l2.5 2.5M16.2 16.2l2.5 2.5M18.7 5.3l-2.5 2.5M7.8 16.2l-2.5 2.5"/></svg></button></header>
   <div id="join" class="center">
-    <div id="known" hidden><p><button id="again" style="width:100%;padding:22px;font-size:20px">Ver a Dani</button></p><p><button id="other" class="sec">Usar un código nuevo</button></p></div>
+    <div id="known" hidden><p><label for="vpin">PIN de 5 cifras</label></p><input id="vpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="•••••" class="pinbox"><p id="pinmsg" role="alert"></p><p><button id="again" style="width:100%;padding:22px;font-size:20px">Ver a Dani</button></p><p><button id="other" class="sec">Usar un código nuevo</button></p></div>
     <div id="ask">
       <p><label for="vcode">Escribe las 5 cifras que salen en la cámara</label></p>
       <input id="vcode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="00000">
       <p id="joinmsg" role="alert"></p>
       <p><button id="connect" style="width:100%;padding:18px;font-size:19px">Conectar</button></p>
-      <small>En la cámara, toca el icono del móvil para ver el código.</small>
+      <small>En la cámara, toca el icono del móvil para ver el código. Es de un solo uso; después solo te pediremos tu PIN.</small>
     </div>
     <p><button class="sec back">Volver</button></p>
   </div>
@@ -164,6 +174,7 @@ details{margin:18px 0;border-top:1px solid #2d3844;padding-top:12px}summary{curs
   <small>Si lo activas, cada aviso lleva una foto y puedes pedir /foto, /audio, /estado y /visto desde el móvil. Pasan por los servidores de Telegram y los ve quien esté en ese chat.</small><br><br>
   <button id="find" class="sec">Buscar mi chat ID</button><button id="test" class="sec">Enviar aviso de prueba</button></details>
 </section>
+<section class="card"><h2>PIN de acceso</h2><small>Los móviles lo necesitan para ver a Dani.</small><p><button id="chpin" class="sec">Cambiar PIN</button></p></section>
 <section class="card"><h2>Usarla sin pantalla</h2>
   <label><input id="auto" type="checkbox"> Arrancar sola al abrir esta página (para usarla sin pantalla)</label>
   <small id="autoinfo"></small>
@@ -573,7 +584,7 @@ $('cam').onpointerup=function(e){if(!from)return;var z=rect(from,pt(e));from=nul
 $('cam').onpointercancel=function(){from=null;drawZone(zone);};
 // ---------- Vídeo en directo entre equipos (WebRTC) ----------
 // La clave larga son 8 letras de dirección y 8 de contraseña; sin ella no se envía nada
-var ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code=fresh(),peer=null,seers=[],bad=0,badT=0;
+var ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code=fresh(),peer=null,seers=[],bad=0,badT=0,pinCode='',pinBad=0,pinT=0,after='';
 function fresh(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(x){return ABC[x%32]}).join('');}
 function peerOpts(){return window.DANI_PEER||{};}
 // Emparejar: 5 cifras de un solo uso que caducan en 5 minutos. El móvil recibe la clave larga y la guarda.
@@ -613,7 +624,12 @@ function serve(){
       if(!d||typeof d!=='object')return;
       if(!c.ok){
         var now=Date.now();if(now-badT>60000){bad=0;badT=now;}
-        if(bad>=20||seers.length>=6||d.k!==code.slice(8)){bad++;c.send({no:1});setTimeout(function(){c.close()},500);return;}
+        if(bad>=20||seers.length>=6||!pinCode||d.k!==code.slice(8)){bad++;c.send({no:1});setTimeout(function(){c.close()},500);return;}
+        if(now-pinT>60000){pinBad=0;pinT=now;}
+        if(pinBad>=5||d.p!==pinCode){
+          c.send({nopin:pinBad>=5?2:1});pinBad++;if(pinBad===5){log('5 PIN erróneos: acceso bloqueado 1 minuto');send('⚠️ Alguien ha fallado 5 veces el PIN de DaniControl',1);}
+          setTimeout(function(){c.close()},500);return;
+        }
         c.ok=true;seers.push(c);viewers();log('Un móvil se ha conectado');
         c.send({hist:events.slice(-10)});give(c);tell();
       }else if(d.snap){c.snap=Date.now()+7000;if(d.again)give(c);}
@@ -673,11 +689,12 @@ function dialCam(){
     if(p!==vp)return;steps(2,seenAt?fail:'');
     c=vc=p.connect('danicontrol-'+vcodeOk.slice(0,8).toLowerCase(),{reliable:true});
     var slow=setTimeout(function(){if(p===vp&&!c.open&&step===2&&!seenAt&&!fail)steps(2,NET)},15000);
-    c.on('open',function(){clearTimeout(slow);steps(3);c.send({k:vcodeOk.slice(8)})});
+    c.on('open',function(){clearTimeout(slow);steps(3);c.send({k:vcodeOk.slice(8),p:vpinOk})});
     c.on('data',function(d){
       if(p!==vp)return;
       if(typeof d.jpg==='string'&&d.jpg.indexOf('data:image/jpeg')===0){seenAt=Date.now();if(!moving){$('rimg').src=d.jpg;$('rimg').hidden=false;$('rimg').style.filter=$('rv').style.filter;$('vinfo').textContent='El vídeo no llega a este móvil: ves unas dos fotos por segundo, sin sonido. Las alarmas funcionan igual.';if(step===4)steps(5);}return;}
       if(d.pair){$('vpair').textContent=d.pair;return;}
+      if(d.nopin){$('bye').onclick();$('pinmsg').textContent=d.nopin===2?'Demasiados intentos. Espera un minuto.':'PIN incorrecto';$('vpin').focus();return;}
       if(d.no){steps(3,'Este móvil ya no tiene acceso. En la ruedecita pulsa Salir, y luego «Usar un código nuevo».');dial=Date.now()+1e9;return;}
       seenAt=Date.now();if(d.hist){d.hist.forEach(vadd);return;}
       if(d.run&&!gotVideo){if(step!==4)steps(4);}else steps(5);
@@ -728,8 +745,13 @@ function enter(){
   $('join').hidden=true;$('live').hidden=false;$('vgear').hidden=false;seenAt=0;lastA=null;wasOn=false;lostBeep=0;
   dialCam();clearInterval(vtimer);vtimer=setInterval(vwatch,1000);vlock();
 }
+var vpinOk='';
 function known(){$('known').hidden=!vcodeOk;$('ask').hidden=!!vcodeOk;}
-$('again').onclick=function(){wakeAudio();enter();};
+$('again').onclick=function(){
+  var x=$('vpin').value;if(!/^\d{5}$/.test(x)){$('pinmsg').textContent='El PIN tiene 5 cifras';$('vpin').focus();return;}
+  vpinOk=x;$('vpin').value='';$('pinmsg').textContent='';wakeAudio();enter();
+};
+$('vpin').onkeydown=function(e){if(e.key==='Enter')$('again').onclick();};
 $('other').onclick=function(){vcodeOk='';known();$('vcode').value='';$('vcode').focus();};
 $('connect').onclick=function(){
   var n=$('vcode').value.replace(/\D/g,''),msg=function(t){$('joinmsg').textContent=t;$('connect').disabled=false;},p,done=false;
@@ -741,12 +763,12 @@ $('connect').onclick=function(){
     if(!done&&d&&d.no){done=true;clearTimeout(t);p.destroy();msg('Ese código no vale o ha caducado. Mira el que sale ahora en la cámara.');return;}
     if(done||!d||!/^[A-Z2-9]{16}$/.test(d.key||''))return;done=true;clearTimeout(t);
     vcodeOk=d.key;try{localStorage.setItem('danicontrol-ver',vcodeOk)}catch(e){}
-    p.destroy();msg('');known();enter();
+    p.destroy();msg('');known();$('vpin').focus();
   });});
   p.on('error',function(e){if(done)return;done=true;clearTimeout(t);p.destroy();msg(e.type==='peer-unavailable'?'Ese código no vale o ha caducado. Mira el que sale ahora en la cámara.':'No llego al servidor. Comprueba que tengas internet.');});
 };
 $('invite').onclick=function(){$('vpair').textContent='·····';if(vc&&vc.open)vc.send({inv:1});};
-$('bye').onclick=function(){hush();clearInterval(vtimer);vtimer=null;if(vp)vp.destroy();vp=null;if(vwake){vwake.release();vwake=null;}$('rv').srcObject=null;$('live').hidden=true;$('join').hidden=false;$('vgear').hidden=true;$('vPanel').hidden=true;$('vpair').textContent='';known();};
+$('bye').onclick=function(){hush();vpinOk='';clearInterval(vtimer);vtimer=null;if(vp)vp.destroy();vp=null;if(vwake){vwake.release();vwake=null;}$('rv').srcObject=null;$('live').hidden=true;$('join').hidden=false;$('vgear').hidden=true;$('vPanel').hidden=true;$('vpair').textContent='';known();};
 $('snd').onclick=function(){var r=$('rv');r.muted=!r.muted;$('snd').textContent=r.muted?'Activar sonido':'Silenciar sonido';r.play();};
 $('vgo').onclick=function(){if(vc&&vc.open)vc.send({go:1});};
 $('vseen').onclick=function(){hush();if(vc&&vc.open)vc.send({seen:1});};
@@ -767,7 +789,7 @@ function autoStart(){
   if(running||$('start').disabled||!$('auto').checked)return;
   $('start').onclick();
 }
-setInterval(function(){if(document.body.className==='cam-mode'&&!running&&$('auto').checked&&!halted)autoStart();},15000);
+setInterval(function(){if(document.body.className==='cam-mode'&&pinCode&&!running&&$('auto').checked&&!halted)autoStart();},15000);
 var halted=false;
 function autoInfo(){
   if(!$('auto').checked){$('autoinfo').textContent='';return;}
@@ -784,7 +806,19 @@ document.addEventListener('click',function(e){
   else b.closest('.panel').hidden=true;
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.panel').forEach(function(p){p.hidden=true});});
-$('asCam').onclick=function(){mode('cam-mode');paint($('scene'),scene());serve();};
+function newPin(){$('np1').value=$('np2').value='';$('npmsg').textContent='';mode('pin-mode');$('np1').focus();}
+$('npok').onclick=function(){
+  var a=$('np1').value,b=$('np2').value,m='';
+  if(!/^\d{5}$/.test(a))m='El PIN tiene que tener 5 cifras';
+  else if(/^(\d)\1{4}$/.test(a)||'01234567890'.indexOf(a)>=0||'09876543210'.indexOf(a)>=0)m='Ese PIN es demasiado fácil';
+  else if(a!==b)m='Los dos PIN no coinciden';
+  if(m){$('npmsg').textContent=m;return;}
+  pinCode=a;pinBad=0;save();$('np1').value=$('np2').value='';
+  if(running){mode('cam-mode');serve();log('PIN cambiado: los móviles tienen que escribir el nuevo');}else $('asCam').onclick();
+};
+$('npno').onclick=function(){if(running||pinCode&&peer)mode('cam-mode');else document.body.removeAttribute('class');};
+$('chpin').onclick=function(){$('setPanel').hidden=true;newPin();};
+$('asCam').onclick=function(){if(!pinCode){newPin();return;}mode('cam-mode');paint($('scene'),scene());serve();};
 $('asView').onclick=function(){mode('view-mode')};
 document.querySelector('.back').onclick=function(){document.body.removeAttribute('class')};
 (function(){
@@ -792,9 +826,9 @@ document.querySelector('.back').onclick=function(){document.body.removeAttribute
   if(/^[A-Z2-9]{16}$/.test(c)){vcodeOk=c;known();}
 })();
 // Ajustes recordados
-function save(){try{var o={mS:$('mS').value,sS:$('sS').value,rep:$('rep').value,c1:$('c1').value,c2:$('c2').value,c3:$('c3').value,m1:$('m1').value,m2:$('m2').value,m3:$('m3').value,code:code,beep:$('beep').checked,media:$('media').checked,auto:$('auto').checked,camId:camId,micId:micId,keep:$('keep').checked,zone:zone};
+function save(){try{var o={mS:$('mS').value,sS:$('sS').value,rep:$('rep').value,c1:$('c1').value,c2:$('c2').value,c3:$('c3').value,m1:$('m1').value,m2:$('m2').value,m3:$('m3').value,code:code,pin:pinCode,beep:$('beep').checked,media:$('media').checked,auto:$('auto').checked,camId:camId,micId:micId,keep:$('keep').checked,zone:zone};
   if(o.keep){o.tok=$('tok').value;o.chat=$('chat').value;}localStorage.setItem('danicontrol',JSON.stringify(o));}catch(e){}}
-try{var o=JSON.parse(localStorage.getItem('danicontrol'));if(o){['mS','sS','rep','tok','chat','c1','c2','c3','m1','m2','m3'].forEach(function(k){if(o[k])$(k).value=o[k]});['mS','sS'].forEach(function(k){if(!$(k).value)$(k).value='6'});['beep','media','keep','auto'].forEach(function(k){$(k).checked=!!o[k]});zone=o.zone||null;camId=o.camId||'';micId=o.micId||'';if(/^[A-Z2-9]{16}$/.test(o.code||''))code=o.code;drawZone(zone);}}catch(e){}
+try{var o=JSON.parse(localStorage.getItem('danicontrol'));if(o){['mS','sS','rep','tok','chat','c1','c2','c3','m1','m2','m3'].forEach(function(k){if(o[k])$(k).value=o[k]});['mS','sS'].forEach(function(k){if(!$(k).value)$(k).value='6'});['beep','media','keep','auto'].forEach(function(k){$(k).checked=!!o[k]});zone=o.zone||null;if(/^\d{5}$/.test(o.pin||''))pinCode=o.pin;camId=o.camId||'';micId=o.micId||'';if(/^[A-Z2-9]{16}$/.test(o.code||''))code=o.code;drawZone(zone);}}catch(e){}
 document.addEventListener('change',save);save();
 $('auto').addEventListener('change',autoInfo);autoInfo();
 if($('auto').checked&&!document.body.className){$('asCam').onclick();setTimeout(autoStart,1500);}
