@@ -32,7 +32,7 @@ input[type=range]{width:100%;accent-color:#f0c36a}
 #log{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto;font-variant-numeric:tabular-nums}
 #log li{padding:5px 0;border-bottom:1px solid #2d3844}
 small{color:#b4bdc7}
-.cam{position:relative;touch-action:none;cursor:crosshair}
+.cam{position:relative;}.cam.pick{cursor:crosshair;touch-action:none}
 video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 #tap{position:absolute;top:0;left:0;width:100%;height:100%;margin:0;border-radius:0;background:rgba(17,22,28,.75);color:#fff;font-size:22px;z-index:2}
 #rimg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;background:#000}
@@ -60,6 +60,19 @@ body.cam-mode #camMain{display:block;max-width:1200px;padding:14px 20px}
 body.pin-mode #pinMain{display:block;position:relative;z-index:1;max-width:420px}.pinbox{font:700 36px/1.2 ui-monospace,Menlo,Consolas,monospace!important;text-align:center;letter-spacing:.3em;width:100%;max-width:280px;padding:10px;border-radius:8px;border:1px solid #5b6877;background:#1a2129;color:inherit}
 #viewMain .row{display:flex;gap:10px}#viewMain .row button{flex:1;margin:0;padding:16px;font-size:18px}#vgo{width:100%;padding:18px;font-size:19px;margin-bottom:10px}
 .panel{position:fixed;top:0;left:0;right:0;bottom:0;background:#11161c;overflow:auto;z-index:4}.in{max-width:640px;margin:0 auto;padding:14px 20px 40px}
+.q{font-size:22px;margin:18px 0 12px;text-align:center}.soft{color:#b4bdc7;text-align:center;margin:10px 0}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.modes button{margin:0;padding:12px 6px;background:#18202a;color:#e9e4da;border:3px solid transparent;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.modes i{display:block;line-height:0}.modes svg{width:84px;height:84px;max-width:100%}.modes b{font-size:17px}.modes span{font-size:13px;font-weight:400;color:#b4bdc7}.modes button.on{border-color:#f0c36a;background:#2b3646}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px}@media(min-width:620px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{margin:0;background:#18202a;color:#e9e4da;border-radius:18px;padding:18px 10px;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:16px;cursor:pointer}
+.tile>svg{color:#f0c36a}.tile span{font-size:13px;font-weight:400;color:#b4bdc7}.tile:hover{background:#222d3a}.tile b{font-weight:600}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:52px;height:30px;border-radius:15px;background:#46535f;position:relative;flex:none;margin:0;cursor:pointer;transition:background .2s}input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}input[type=checkbox]:checked{background:#4fa67f}input[type=checkbox]:checked::after{left:25px}
+.switch{display:flex;align-items:center;gap:12px;min-height:48px}.big{width:100%;padding:16px;font-size:18px;margin:8px 0;display:flex;align-items:center;justify-content:center;gap:10px}.link{background:none;color:#b4bdc7;text-decoration:underline;display:block;margin:0 auto}
+.n{font-style:normal;display:inline-block;width:28px;height:28px;line-height:28px;border-radius:50%;background:#f0c36a;color:#1b1710;text-align:center;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips button{flex:1 1 auto;margin:0;background:#2d3844;color:#e9e4da;border:3px solid transparent;min-height:48px}.chips button.on{border-color:#f0c36a}
+.step{display:flex;align-items:center;background:#1a2129;border-radius:10px;overflow:hidden}.step button{margin:0;border-radius:0;background:#2d3844;color:#e9e4da;padding:0;width:44px;height:48px;flex:none;font-size:22px}.step input{border:0!important;text-align:center;min-width:0;padding:8px 0!important;-moz-appearance:textfield}.step input::-webkit-inner-spin-button{display:none}
+@media(max-width:560px){.times{grid-template-columns:1fr!important}}
+#zbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}#zbar b{flex:1 1 200px}#zbar button{margin:0}.cam.pick{outline:4px solid #f0c36a;outline-offset:-4px}
 .card{background:#18202a;border-radius:12px;padding:16px;margin:14px 0}.card h2{margin:0 0 8px;font-size:18px}.card h3{font-size:15px;margin:14px 0 8px}
 .card details{border:0;margin:0;padding:0}.card small{display:block}
 .center{text-align:center;padding-top:16px}
@@ -87,7 +100,7 @@ details{margin:18px 0;border-top:1px solid #2d3844;padding-top:12px}summary{curs
   <h1>DaniControl</h1>
   <button id="asCam">Este equipo es la cámara<span>El que tiene la webcam, en la habitación de Dani</span></button>
   <button id="asView" class="sec">Ver a Dani desde aquí<span>El móvil o el ordenador de los padres</span></button>
-  <small>Versión 12</small>
+  <small>Versión 13</small>
 </main>
 <main id="pinMain">
   <h1>Crea tu PIN</h1>
@@ -123,6 +136,7 @@ details{margin:18px 0;border-top:1px solid #2d3844;padding-top:12px}summary{curs
 <header><h1>DaniControl</h1><button class="ico" data-open="qrPanel" aria-label="Ver desde el móvil" title="Ver desde el móvil"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button><button class="ico" data-open="setPanel" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5V6M12 18v3.5M2.5 12H6M18 12h3.5M5.3 5.3l2.5 2.5M16.2 16.2l2.5 2.5M18.7 5.3l-2.5 2.5M7.8 16.2l-2.5 2.5"/></svg></button></header>
 <section class="home">
   <div class="cam" id="cam"><video id="v" autoplay muted playsinline></video><div id="zone"></div></div>
+  <div id="zbar" hidden><b>Dibuja un cuadro sobre la cuna</b><button id="zok">Listo</button><button id="zno" class="sec">Vigilar todo</button></div>
   <div class="side">
   <div class="scene" id="scene"></div>
   <div id="state" role="status"></div>
@@ -134,14 +148,24 @@ details{margin:18px 0;border-top:1px solid #2d3844;padding-top:12px}summary{curs
 
 </section>
 </main>
-<div class="panel" id="qrPanel" role="dialog" aria-label="Ver desde el móvil" hidden><div class="in"><header><button class="ico" data-close aria-label="Volver"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Ver desde el móvil</h1></header>
-<div class="center"><p>En el móvil, abre DaniControl, pulsa «Ver a Dani desde aquí» y escribe:</p>
-  <div id="code" class="pin">·····</div>
-  <p id="how"></p>
-  <p id="viewers"></p>
-  <button id="newcode" class="sec">Quitar el acceso a todos los móviles</button></div></div></div>
-<div class="panel" id="setPanel" role="dialog" aria-label="Ajustes" hidden><div class="in"><header><button class="ico" data-close aria-label="Volver"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Ajustes</h1></header>
-<section class="card"><h2>Sensibilidad</h2>
+<div class="panel" id="setPanel" role="dialog" aria-label="Ajustes" hidden><div class="in"><header><button class="ico" data-close aria-label="Volver"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Ajustes</h1></header>
+<h2 class="q">¿Cuándo te aviso?</h2>
+<div class="modes" id="modes" role="radiogroup" aria-label="Cuándo avisar"><button data-mode="0"><i></i><b>Lo justo</b><span>Solo si dura</span></button><button data-mode="1"><i></i><b>Normal</b><span>Recomendado</span></button><button data-mode="2"><i></i><b>Muy atento</b><span>Avisa enseguida</span></button></div>
+<p id="modeTxt" class="soft"></p>
+<div class="tiles">
+<label class="tile sw"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><b>Avisar si se mueve</b><input id="avMot" type="checkbox" checked></label>
+<button class="tile" data-open="qrPanel"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><b>Móviles</b><span id="tMov"></span></button>
+<button class="tile" id="goZone"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6v14M21 6v14M3 10h18M3 17h18M7.500 10v7M12 10v7M16.500 10v7"/></svg><b>Marcar la cuna</b><span id="tZona"></span></button>
+<button class="tile" data-open="telPanel"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.500L11.500 20 21 4zM9 13.500L21 4"/></svg><b>Avisos por Telegram</b><span id="tTel"></span></button>
+<button class="tile" data-open="camPanel"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></svg><b>Cámara</b><span id="tCam"></span></button>
+<button class="tile" id="chpin"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3"/></svg><b>Cambiar PIN</b><span hidden></span></button>
+<label class="tile sw"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v4"/></svg><b>Arrancar sola</b><input id="auto" type="checkbox"></label>
+<button class="tile" data-open="histPanel"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><b>Historial</b><span id="tHist"></span></button>
+</div>
+<small id="autoinfo"></small>
+<p><button class="link" data-open="finePanel">Ajuste fino</button></p></div></div>
+<div class="panel" id="finePanel" role="dialog" aria-label="Ajuste fino" hidden><div class="in"><header><button class="ico" data-close aria-label="Volver"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Ajuste fino</h1></header>
+<section class="card">
   <h3>Movimiento: <span id="mTxt">sin datos</span></h3>
   <div class="bar"><i id="mBar"></i><b></b></div>
   <label for="mS">Sensibilidad</label><select id="mS"><option value="3">Baja</option><option value="6" selected>Media</option><option value="9">Alta</option></select>
@@ -149,9 +173,8 @@ details{margin:18px 0;border-top:1px solid #2d3844;padding-top:12px}summary{curs
   <div class="bar"><i id="sBar"></i><b></b></div>
   <label for="sS">Sensibilidad</label><select id="sS"><option value="3">Baja</option><option value="6" selected>Media</option><option value="9">Alta</option></select>
 
-</section>
-<section class="card"><h2>Tiempos de las alarmas</h2>
-<small>En segundos: suave, media y fuerte</small>
+</section><section class="card"><h2>Tiempos</h2>
+<p class="soft">Segundos que tienen que pasar para el aviso suave, medio y fuerte.</p>
   <label>Llanto o ruido</label>
   <div class="times"><input id="c1" type="number" min="1" value="5" aria-label="Llanto, aviso suave"><input id="c2" type="number" min="1" value="30" aria-label="Llanto, aviso medio"><input id="c3" type="number" min="1" value="120" aria-label="Llanto, aviso fuerte"></div>
   <label>Movimiento</label>
@@ -159,52 +182,41 @@ details{margin:18px 0;border-top:1px solid #2d3844;padding-top:12px}summary{curs
 
   <label for="rep">Mientras siga, volver a avisar cada</label>
   <select id="rep"><option value="15">15 segundos</option><option value="30" selected>30 segundos</option><option value="60">1 minuto</option><option value="180">3 minutos</option></select>
-  <label><input id="beep" type="checkbox"> Pitar también en este equipo</label>
-</section>
-<section class="card"><h2>Webcam y micrófono</h2>
+  <label class="switch"><input id="beep" type="checkbox"> Pitar también en este equipo</label>
+</section></div></div>
+<div class="panel" id="camPanel" role="dialog" aria-label="Cámara" hidden><div class="in"><header><button class="ico" data-close aria-label="Volver"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Cámara</h1></header>
+<section class="card">
 <small id="nodev">Aparecen aquí al empezar a vigilar.</small>  <div id="devs" hidden>
     <label for="camSel">Cámara</label><select id="camSel" style="width:100%"></select>
     <label for="micSel">Micrófono</label><select id="micSel" style="width:100%"></select>
     <small id="devinfo"></small>
-  </div>  <small>Arrastra sobre la imagen para vigilar solo la cuna. Un toque la quita.</small>
+  </div>
 
-</section>
-<section class="card"><h2>Avisos con el móvil bloqueado</h2>
-  <details><summary>Configurar Telegram</summary>
-  <label for="tok">Token del bot</label><input id="tok" type="password" autocomplete="off">
-  <label for="chat">Chat ID</label><input id="chat" type="text" autocomplete="off">
-  <label><input id="keep" type="checkbox"> Recordar token y chat en este equipo</label>
-  <label><input id="media" type="checkbox"> Permitir foto y audio por Telegram</label>
-  <small>Si lo activas, cada aviso lleva una foto y puedes pedir /foto, /audio, /estado y /visto desde el móvil. Pasan por los servidores de Telegram y los ve quien esté en ese chat.</small><br><br>
-  <button id="find" class="sec">Buscar mi chat ID</button><button id="test" class="sec">Enviar aviso de prueba</button></details>
-</section>
-<section class="card"><h2>PIN de acceso</h2><small>Los móviles lo necesitan para ver a Dani.</small><p><button id="chpin" class="sec">Cambiar PIN</button></p></section>
-<section class="card"><h2>Usarla sin pantalla</h2>
-  <label><input id="auto" type="checkbox"> Arrancar sola al abrir esta página (para usarla sin pantalla)</label>
-  <small id="autoinfo"></small>
-</section>
-<section class="card"><h2>Historial</h2>
+</section></div></div>
+<div class="panel" id="telPanel" role="dialog" aria-label="Avisos por Telegram" hidden><div class="in"><header><button class="ico" data-close aria-label="Volver"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Avisos por Telegram</h1></header>
+<p class="soft">Para que os avise aunque el móvil esté bloqueado.</p><section class="card"><h2><i class="n">1</i> Crea el bot</h2><p>En Telegram, abre <b>@BotFather</b>, escribe <b>/newbot</b> y copia aquí el token que te da.</p><label for="tok">Token</label><input id="tok" type="password" autocomplete="off"></section><section class="card"><h2><i class="n">2</i> Di quién recibe los avisos</h2><p>Escribe <b>/estado</b> al bot, o en un grupo con él, y pulsa el botón con la vigilancia parada.</p><button id="find" class="big">Buscar mi chat</button><label for="chat">Chat ID</label><input id="chat" type="text" autocomplete="off"></section><section class="card"><h2><i class="n">3</i> Pruébalo</h2><button id="test" class="big">Enviar aviso de prueba</button><p id="telmsg" role="status"></p></section><section class="card"><label class="switch"><input id="keep" type="checkbox"> Recordar en este equipo</label><label class="switch"><input id="media" type="checkbox"> Enviar también fotos y audio</label><small>Las fotos y el audio pasan por los servidores de Telegram y los ve quien esté en ese chat.</small></section></div></div>
+<div class="panel" id="histPanel" role="dialog" aria-label="Historial" hidden><div class="in"><header><button class="ico" data-close aria-label="Volver"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Historial</h1></header>
+<section class="card">
   <div id="sum"></div>  <canvas class="chart" id="chart" width="720" height="64"></canvas>
   <small>Cada barra es un minuto: verde, movimiento leve; naranja, intenso. El punto rojo indica posible llanto y el gris, ruido.</small>
   <ul id="log"></ul>
-</section>
-</div></div>
-<div class="panel" id="vPanel" role="dialog" aria-label="Ajustes" hidden><div class="in"><header><button class="ico" data-close aria-label="Volver"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Ajustes</h1></header>
-<section class="card"><h2>Alarmas</h2>
-    <label><input id="light" type="checkbox" checked> Iluminar la pantalla en las alarmas</label>
-    <label><input id="ring" type="checkbox" checked> Sonido de alarma</label>
-<button id="tryit" class="sec">Probar alarmas</button>
-</section>
-<section class="card"><h2>Historial</h2>
+</section></div></div>
+<div class="panel" id="vPanel" role="dialog" aria-label="Ajustes" hidden><div class="in"><header><button class="ico" data-close aria-label="Volver"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Ajustes</h1></header>
+<h2 class="q">Prueba las alarmas</h2><div class="modes" id="tryit"><button data-try="1"><i></i><b>Suave</b></button><button data-try="2"><i></i><b>Media</b></button><button data-try="3"><i></i><b>Fuerte</b></button></div><p class="soft">En iPhone, quita el modo silencio y sube el volumen.</p>
+<div class="tiles"><label class="tile sw"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg><b>Luz de alarma</b><input id="light" type="checkbox" checked></label><label class="tile sw"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4"/></svg><b>Sonido de alarma</b><input id="ring" type="checkbox" checked></label><button class="tile" id="invite"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.500" width="10" height="19" rx="2.500"/><path d="M19 9v6M16 12h6"/></svg><b>Añadir otro móvil</b><span hidden></span></button><button class="tile" data-open="vhPanel"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><b>Historial</b><span hidden></span></button></div><div class="center"><p id="vpairt" hidden>Escribe estas cifras en el otro móvil:</p><div id="vpair"></div></div><p><button id="bye" class="big sec"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H5v16h9M10 12h11M17 8l4 4-4 4"/></svg> Salir</button></p></div></div>
+<div class="panel" id="vhPanel" role="dialog" aria-label="Historial" hidden><div class="in"><header><button class="ico" data-close aria-label="Volver"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Historial</h1></header>
+<section class="card">
     <p id="vsum"></p>
 <ul id="vlog"></ul>
     <small>En iPhone, quita el modo silencio y sube el volumen. Avisa mientras esta página esté abierta y la pantalla encendida. Con el móvil bloqueado, los avisos llegan por Telegram.</small>
 
-</section>
-<section class="card"><h2>Conexión</h2>
-<button id="invite" class="sec">Añadir otro móvil</button><div id="vpair"></div><button id="bye" class="sec">Salir</button>
-</section>
-</div></div>
+</section></div></div>
+<div class="panel" id="qrPanel" role="dialog" aria-label="Ver desde el móvil" hidden><div class="in"><header><button class="ico" data-close aria-label="Volver"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Ver desde el móvil</h1></header>
+<div class="center"><p>En el móvil, abre DaniControl, pulsa «Ver a Dani desde aquí» y escribe:</p>
+  <div id="code" class="pin">·····</div>
+  <p id="how"></p>
+  <p id="viewers"></p>
+  <button id="newcode" class="sec">Quitar el acceso a todos los móviles</button></div></div></div>
 <script>(()=>{var Rt=Object.create;var ue=Object.defineProperty;var Pt=Object.getOwnPropertyDescriptor;var Et=Object.getOwnPropertyNames;var Dt=Object.getPrototypeOf,It=Object.prototype.hasOwnProperty;var Mt=t=>{throw TypeError(t)};var Ot=(t,e)=>()=>{try{return e||t((e={exports:{}}).exports,e),e.exports}catch(r){throw e=0,r}},H=(t,e)=>{for(var r in e)ue(t,r,{get:e[r],enumerable:!0})},At=(t,e,r,n)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of Et(e))!It.call(t,i)&&i!==r&&ue(t,i,{get:()=>e[i],enumerable:!(n=Pt(e,i))||n.enumerable});return t};var ft=(t,e,r)=>(r=t!=null?Rt(Dt(t)):{},At(e||!t||!t.__esModule?ue(r,"default",{value:t,enumerable:!0}):r,t));var A=(t,e,r)=>e.has(t)?Mt("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(t):e.set(t,r);var He=Ot((Qt,Ye)=>{"use strict";var h={};h.generateIdentifier=function(){return Math.random().toString(36).substring(2,12)};h.localCName=h.generateIdentifier();h.splitLines=function(t){return t.trim().split(`
 `).map(e=>e.trim())};h.splitSections=function(t){return t.split(`
 m=`).map((r,n)=>(n>0?"m="+r:r).trim()+`\r
@@ -286,14 +298,14 @@ function scene(){ // el sonido manda sobre el movimiento
   var n=Date.now(),x=null;
   ['sound','motion'].forEach(function(k){var e=epi[k];if(!x&&e&&n-e.seen<GAP[k]&&e.l)x={k:k==='sound'?(e.cry?'cry':'noise'):k,l:e.l,s:Math.round((e.seen-e.start)/1000)};});
   x=x||{k:'calm',l:0,s:0};if(n<muted)x.note='Avisos silenciados hasta las '+hm(muted);
-  else if(x.k==='calm')x.note='Imagen '+(noCam||broken||frozen>=50||dark>=50?'✗':'✓')+'   Sonido '+(noMic||zero>=100?'✗':'✓');
+  else if(x.k==='calm')x.note='Imagen '+(noCam||broken||frozen>=50||dark>=50?'✗':'✓')+'   Sonido '+(noMic||zero>=100?'✗':'✓')+($('avMot').checked?'':' · solo avisa por sonido');
   return x;
 }
 var GAP={sound:20000,motion:40000};
 function limits(k){var p=k==='sound'?'c':'m';return [1,2,3].map(function(i){var e=$(p+i),x=+e.value;return (x>=1?x:+e.defaultValue)*1000}).sort(function(a,b){return a-b});}
 var KINDS=['motion','sound'],low=false,smooth=null,trail=[],box=null,mLevel=0,mRatio=0,sRatio=0,cries=[],mins=[],events=[];
 
-function log(t){events.push({t:Date.now(),x:t});if(events.length>30)events.shift();var li=document.createElement('li');li.textContent=new Date().toLocaleTimeString('es-ES')+'  '+t;$('log').insertBefore(li,$('log').firstChild);while($('log').children.length>200)$('log').removeChild($('log').lastChild);}
+function log(t){if($('telPanel')&&!$('telPanel').hidden)$('telmsg').textContent=t;events.push({t:Date.now(),x:t});if(events.length>30)events.shift();var li=document.createElement('li');li.textContent=new Date().toLocaleTimeString('es-ES')+'  '+t;$('log').insertBefore(li,$('log').firstChild);while($('log').children.length>200)$('log').removeChild($('log').lastChild);}
 function state(t,c){$('state').textContent=t;$('state').className=c||'';}
 function creds(){var t=$('tok').value.trim(),c=$('chat').value.trim();return t&&c?{t:t,c:c}:null;}
 function api(method,body,tok){return fetch('https://api.telegram.org/bot'+(tok||$('tok').value.trim())+'/'+method,{method:'POST',body:body}).then(function(r){return r.json()});}
@@ -430,7 +442,7 @@ function motion(){
   var hits=push(mHits,mRatio>1,15),strong=push(mStrong,mRatio>5,15);
   mLevel=hits<6?0:strong>=6?2:1;
   $('mTxt').textContent=['tranquilo','leve','intenso'][mLevel]+(low?' · poca luz':'');
-  if(warm()&&mLevel)active('motion');
+  if(warm()&&mLevel&&$('avMot').checked)active('motion');
 }
 var mStrong=[],past=[];
 function frames(q){var k=q.getVideoPlaybackQuality?q.getVideoPlaybackQuality().totalVideoFrames:q.webkitDecodedFrameCount;return k||q.currentTime;}
@@ -538,7 +550,7 @@ function listDevs(){
       el.innerHTML='';l.filter(function(d){return d.kind===q[0]}).forEach(function(d,i){var o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||q[2]+(i+1);o.selected=d.deviceId===cur;el.appendChild(o);});
       if(!el.children.length){var o=document.createElement('option');o.textContent='No se detecta ninguno';el.appendChild(o);}
     });
-    $('devs').hidden=false;$('nodev').hidden=true;
+    tiles();$('devs').hidden=false;$('nodev').hidden=true;
   }).catch(function(){});
 }
 ['camSel','micSel'].forEach(function(id){$(id).addEventListener('change',function(){camId=$('camSel').value;micId=$('micSel').value;save();if(running){$('stop').onclick();setTimeout(function(){$('start').onclick()},600);}});});
@@ -576,7 +588,7 @@ var from=null;
 function pt(e){var b=$('cam').getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),y:Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))};}
 function drawZone(z){var q=$('zone').style;q.display=z?'block':'none';if(z){q.left=z.x0*100+'%';q.top=z.y0*100+'%';q.width=(z.x1-z.x0)*100+'%';q.height=(z.y1-z.y0)*100+'%';}}
 function rect(a,b){return{x0:Math.min(a.x,b.x),y0:Math.min(a.y,b.y),x1:Math.max(a.x,b.x),y1:Math.max(a.y,b.y)};}
-$('cam').onpointerdown=function(e){from=pt(e);$('cam').setPointerCapture(e.pointerId);};
+$('cam').onpointerdown=function(e){if($('zbar').hidden)return;from=pt(e);$('cam').setPointerCapture(e.pointerId);};
 $('cam').onpointermove=function(e){if(from)drawZone(rect(from,pt(e)));};
 $('cam').onpointerup=function(e){if(!from)return;var z=rect(from,pt(e));from=null;zone=(z.x1-z.x0>.08&&z.y1-z.y0>.08)?z:null;mHits=[];drawZone(zone);save();};
 $('cam').onpointercancel=function(){from=null;drawZone(zone);};
@@ -774,8 +786,9 @@ $('connect').onclick=function(){
   });});
   p.on('error',function(e){if(done)return;done=true;clearTimeout(t);p.destroy();msg(e.type==='peer-unavailable'?'Ese código no vale o ha caducado. Mira el que sale ahora en la cámara.':e.type==='webrtc'?NETMSG:'No llego al servidor. Comprueba que tengas internet.');});
 };
-$('invite').onclick=function(){$('vpair').textContent='·····';if(vc&&vc.open)vc.send({inv:1});};
-$('bye').onclick=function(){hush();vpinOk='';clearInterval(vtimer);vtimer=null;if(vp)vp.destroy();vp=null;if(vwake){vwake.release();vwake=null;}$('rv').srcObject=null;$('rv').muted=true;$('snd').textContent='Activar sonido';$('tap').hidden=true;$('rimg').hidden=true;$('live').hidden=true;$('join').hidden=false;$('vgear').hidden=true;$('vPanel').hidden=true;$('vpair').textContent='';known();};
+$('invite').onclick=function(){$('vpairt').hidden=false;setTimeout(function(){$('vpair').scrollIntoView({block:'center'})},100);$('vpair').textContent='·····';if(vc&&vc.open)vc.send({inv:1});};
+$('tryit').onclick=function(e){var b=e.target.closest('[data-try]');if(!b)return;var i=+b.getAttribute('data-try');if(!vac)wakeAudio();hush();alarm(i===1?'motion':'cry',i);};
+$('bye').onclick=function(){hush();vpinOk='';clearInterval(vtimer);vtimer=null;if(vp)vp.destroy();vp=null;if(vwake){vwake.release();vwake=null;}$('rv').srcObject=null;$('rv').muted=true;$('snd').textContent='Activar sonido';$('tap').hidden=true;$('rimg').hidden=true;$('live').hidden=true;$('join').hidden=false;$('vgear').hidden=true;$('vPanel').hidden=true;$('vpair').textContent='';$('vpairt').hidden=true;known();};
 $('snd').onclick=function(){var r=$('rv');r.muted=!r.muted;$('snd').textContent=r.muted?'Activar sonido':'Silenciar sonido';playRv();};
 $('vgo').onclick=function(){if(vc&&vc.open)vc.send({go:1});};
 $('vseen').onclick=function(){hush();if(vc&&vc.open)vc.send({seen:1});};
@@ -812,7 +825,34 @@ document.addEventListener('click',function(e){
   if(b.hasAttribute('data-open')){var p=$(b.getAttribute('data-open'));p.hidden=false;if(p.id==='qrPanel')pairing();p.scrollTop=0;p.querySelector('[data-close]').focus();}
   else b.closest('.panel').hidden=true;
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.panel').forEach(function(p){p.hidden=true});});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var l=Array.prototype.filter.call(document.querySelectorAll('.panel'),function(p){return !p.hidden});if(l.length)l.pop().hidden=true;});
+// ---------- Ajustes con botones ----------
+var MODES=[{mS:3,sS:6,c1:15,c2:60,c3:180,m1:60,m2:180,m3:600,x:'Avisa si llora o hace ruido 15 segundos, o si se mueve 1 minuto.'},{mS:6,sS:6,c1:5,c2:30,c3:120,m1:10,m2:60,m3:300,x:'Avisa si llora o hace ruido 5 segundos, o si se mueve 10 segundos.'},{mS:9,sS:9,c1:3,c2:15,c3:60,m1:5,m2:30,m3:120,x:'Avisa casi con cualquier ruido o movimiento. Tendrás más avisos.'}];
+function modeNow(){for(var i=0;i<3;i++){var ok=true;for(var k in MODES[i])if(k!=='x'&&+$(k).value!==MODES[i][k])ok=false;if(ok)return i;}return -1;}
+function tiles(){
+  var m=modeNow();Array.prototype.forEach.call($('modes').children,function(b,i){b.className=i===m?'on':'';b.setAttribute('aria-pressed',i===m);});
+  $('modeTxt').textContent=(m<0?'Tienes un ajuste personalizado.':MODES[m].x)+($('avMot').checked?'':' El movimiento no avisa.');
+  $('tMov').textContent=seers.length?seers.length+(seers.length===1?' conectado':' conectados'):'Conectar uno';
+  $('tZona').textContent=zone?'Solo la cuna':'Toda la imagen';$('tTel').textContent=creds()?'Configurado':'Sin configurar';
+  $('tCam').textContent=!running?'Parada':noCam||broken?'Sin imagen':noMic?'Sin micrófono':'Funciona';$('tHist').textContent=count.sound||count.motion?(count.sound||0)+(count.motion||0)+' avisos':'Sin avisos';
+  document.querySelectorAll('.chips').forEach(function(c){c.paint()});
+}
+$('modes').onclick=function(e){var b=e.target.closest('[data-mode]');if(!b)return;var m=MODES[+b.getAttribute('data-mode')];for(var k in m)if(k!=='x')$(k).value=m[k];save();tiles();};
+[art('cry',3),art('cry',1),art('motion',1)].forEach(function(a,i){$('modes').children[i].querySelector('i').innerHTML=a;});
+[art('motion',1),art('cry',2),art('cry',3)].forEach(function(a,i){$('tryit').children[i].querySelector('i').innerHTML=a;});
+// Cada lista desplegable se convierte en botones
+['mS','sS','rep','camSel','micSel'].forEach(function(id){
+  var q=$(id),c=document.createElement('div');c.className='chips';q.style.display='none';q.parentNode.insertBefore(c,q);
+  c.paint=function(){c.innerHTML='';Array.prototype.forEach.call(q.options,function(o){var b=document.createElement('button');b.type='button';b.textContent=o.textContent;b.className=o.value===q.value?'on':'';b.setAttribute('aria-pressed',o.value===q.value);b.onclick=function(){q.value=o.value;q.dispatchEvent(new Event('change',{bubbles:true}));tiles();};c.appendChild(b);});};
+});
+document.querySelectorAll('.times input').forEach(function(q){
+  var d=document.createElement('div');d.className='step';q.parentNode.insertBefore(d,q);
+  [['−',-1],['+',1]].forEach(function(z){var b=document.createElement('button');b.type='button';b.textContent=z[0];b.setAttribute('aria-label',(z[1]<0?'Menos: ':'Más: ')+q.getAttribute('aria-label'));b.onclick=function(){var x=+q.value||+q.defaultValue,t=x<10||x===10&&z[1]<0?1:x<60||x===60&&z[1]<0?5:30;q.value=Math.max(1,x+z[1]*t);q.dispatchEvent(new Event('change',{bubbles:true}));tiles();};d.appendChild(b);if(z[1]<0)d.appendChild(q);});
+});
+document.addEventListener('change',tiles);setInterval(function(){if(!$('setPanel').hidden)tiles();},1000);tiles();
+$('goZone').onclick=function(){$('setPanel').hidden=true;$('zbar').hidden=false;$('cam').classList.add('pick');$('cam').scrollIntoView({block:'center'});};
+$('zok').onclick=function(){$('zbar').hidden=true;$('cam').classList.remove('pick');};
+$('zno').onclick=function(){zone=null;drawZone(null);save();$('zok').onclick();};
 function newPin(){$('np1').value=$('np2').value='';$('npmsg').textContent='';mode('pin-mode');$('np1').focus();}
 $('npok').onclick=function(){
   var a=$('np1').value,b=$('np2').value,m='';
@@ -833,9 +873,9 @@ document.querySelector('.back').onclick=function(){document.body.removeAttribute
   if(/^[A-Z2-9]{16}$/.test(c)){vcodeOk=c;known();}
 })();
 // Ajustes recordados
-function save(){try{var o={mS:$('mS').value,sS:$('sS').value,rep:$('rep').value,c1:$('c1').value,c2:$('c2').value,c3:$('c3').value,m1:$('m1').value,m2:$('m2').value,m3:$('m3').value,code:code,pin:pinCode,beep:$('beep').checked,media:$('media').checked,auto:$('auto').checked,camId:camId,micId:micId,keep:$('keep').checked,zone:zone};
+function save(){try{var o={mS:$('mS').value,sS:$('sS').value,rep:$('rep').value,c1:$('c1').value,c2:$('c2').value,c3:$('c3').value,m1:$('m1').value,m2:$('m2').value,m3:$('m3').value,code:code,pin:pinCode,beep:$('beep').checked,media:$('media').checked,auto:$('auto').checked,noMot:!$('avMot').checked,camId:camId,micId:micId,keep:$('keep').checked,zone:zone};
   if(o.keep){o.tok=$('tok').value;o.chat=$('chat').value;}localStorage.setItem('danicontrol',JSON.stringify(o));}catch(e){}}
-try{var o=JSON.parse(localStorage.getItem('danicontrol'));if(o){['mS','sS','rep','tok','chat','c1','c2','c3','m1','m2','m3'].forEach(function(k){if(o[k])$(k).value=o[k]});['mS','sS'].forEach(function(k){if(!$(k).value)$(k).value='6'});['beep','media','keep','auto'].forEach(function(k){$(k).checked=!!o[k]});zone=o.zone||null;if(/^\d{5}$/.test(o.pin||''))pinCode=o.pin;camId=o.camId||'';micId=o.micId||'';if(/^[A-Z2-9]{16}$/.test(o.code||''))code=o.code;drawZone(zone);}}catch(e){}
+try{var o=JSON.parse(localStorage.getItem('danicontrol'));if(o){['mS','sS','rep','tok','chat','c1','c2','c3','m1','m2','m3'].forEach(function(k){if(o[k])$(k).value=o[k]});['mS','sS'].forEach(function(k){if(!$(k).value)$(k).value='6'});['beep','media','keep','auto'].forEach(function(k){$(k).checked=!!o[k]});zone=o.zone||null;$('avMot').checked=!o.noMot;if(/^\d{5}$/.test(o.pin||''))pinCode=o.pin;camId=o.camId||'';micId=o.micId||'';if(/^[A-Z2-9]{16}$/.test(o.code||''))code=o.code;drawZone(zone);}}catch(e){}
 document.addEventListener('change',save);save();
 $('auto').addEventListener('change',autoInfo);autoInfo();
 if($('auto').checked&&!document.body.className){$('asCam').onclick();setTimeout(autoStart,1500);}
